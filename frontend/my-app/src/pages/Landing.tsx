@@ -6,7 +6,6 @@ import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import {
   Scan,
-  ArrowRight,
   Shield,
   Clock,
   Users,
@@ -16,7 +15,6 @@ import {
   Building2,
   GraduationCap,
   Briefcase,
-  Play,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LiveAttendanceFeed } from "@/components/LiveAttendanceFeed";
@@ -47,23 +45,23 @@ export default function Landing() {
   const features = [
     {
       icon: Shield,
-      title: "99.7% Accuracy",
-      description: "Military-grade facial recognition with advanced anti-spoofing protection",
+      title: "Deep-Learning Recognition",
+      description: "Matches faces with InsightFace embeddings, plus image-quality checks and optional liveness (anti-spoofing) detection",
     },
     {
       icon: Clock,
-      title: "Sub-Second Check-in",
-      description: "Students walk in and are automatically logged in under 0.3 seconds",
+      title: "Automatic Check-in",
+      description: "An edge agent watches the classroom camera and marks students present as they are recognized",
     },
     {
       icon: Users,
-      title: "Unlimited Capacity",
-      description: "Handle thousands of faces simultaneously with no performance drop",
+      title: "Courses & Schedules",
+      description: "Manage courses, classes, enrollments and mentors, with conflict checks when scheduling",
     },
     {
       icon: BarChart3,
-      title: "Real-time Analytics",
-      description: "Instant attendance reports, trends, and insights at your fingertips",
+      title: "Attendance Reports",
+      description: "Attendance per class and per student, with live updates and notifications",
     },
   ];
 
@@ -71,13 +69,13 @@ export default function Landing() {
   const steps = [
     {
       number: "01",
-      title: "Quick Setup",
-      description: "Install our compact camera system in any classroom or entrance point",
+      title: "Connect a Camera",
+      description: "Run the edge agent on any computer with a camera in the classroom or at the entrance",
     },
     {
       number: "02",
       title: "Enroll Faces",
-      description: "Students take a quick photo - our AI builds a secure facial profile",
+      description: "Each student registers their face once from a few photos taken at different angles",
     },
     {
       number: "03",
@@ -92,32 +90,11 @@ export default function Landing() {
     { icon: Briefcase, title: "Training Centers", description: "Course attendance tracking" },
   ];
 
-  const testimonials = [
-    {
-      quote: "We eliminated 45 minutes of daily roll-call time across 50 classrooms. The ROI was immediate.",
-      author: "Dr. Sarah Chen",
-      role: "Principal, Westfield Academy",
-      metric: "45 min saved daily",
-    },
-    {
-      quote: "The accuracy is remarkable. Zero false positives in 6 months of operation with 2,000 students.",
-      author: "Michael Torres",
-      role: "IT Director, Metro University",
-      metric: "0 false positives",
-    },
-    {
-      quote: "Our employees love it. No more badge swipes, no more queues at the entrance.",
-      author: "Lisa Park",
-      role: "HR Manager, TechCorp",
-      metric: "100% adoption",
-    },
-  ];
 
   const navItems = [
     { name: "Features", link: "#features" },
     { name: "How It Works", link: "#how-it-works" },
     { name: "Showcase", link: "#showcase" },
-    { name: "Testimonials", link: "#testimonials" },
   ];
 
   // Landing page specific theme (violet/cyan dark theme)
@@ -230,11 +207,11 @@ export default function Landing() {
               >
                 <div className="flex items-center gap-2">
                   <CheckCircle className="w-5 h-5 text-emerald-400" />
-                  <span className="text-sm text-muted-foreground">No hardware required</span>
+                  <span className="text-sm text-muted-foreground">Works with a standard camera</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle className="w-5 h-5 text-emerald-400" />
-                  <span className="text-sm text-muted-foreground">GDPR compliant</span>
+                  <span className="text-sm text-muted-foreground">FastAPI + React</span>
                 </div>
               </motion.div>
             </div>
@@ -250,7 +227,7 @@ export default function Landing() {
           </div>
         </div>
 
-        {/* Trusted by logos */}
+        {/* Tech stack */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -258,9 +235,9 @@ export default function Landing() {
           className="relative z-20 border-t border-border/50 py-8 px-6 lg:px-12"
         >
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-            <span className="text-sm text-muted-foreground">Trusted by leading institutions</span>
+            <span className="text-sm text-muted-foreground">Built with</span>
             <div className="flex items-center gap-8 md:gap-12 text-muted-foreground/50">
-              {["Stanford", "MIT", "Harvard", "Oxford", "TechCorp"].map((name) => (
+              {["FastAPI", "React", "PostgreSQL", "Redis", "InsightFace"].map((name) => (
                 <span key={name} className="text-lg font-semibold tracking-wide">
                   {name}
                 </span>
@@ -362,7 +339,7 @@ export default function Landing() {
             <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">Live Demo</span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-balance">See It In Action</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Watch real-time attendance being logged as students check in
+              A simulated preview of how check-ins appear in the dashboard
             </p>
           </motion.div>
 
@@ -381,9 +358,9 @@ export default function Landing() {
           className="text-center mb-16 px-6"
         >
           <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">Showcase</span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-balance">Trusted Across Industries</h2>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-balance">Designed for Real Classrooms</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            From classrooms to corporate offices, AttendanceAI adapts to your needs
+            Built first for universities, and adaptable to offices and training centers
           </p>
         </motion.div>
 
@@ -429,45 +406,6 @@ export default function Landing() {
       </section>
 
 
-      {/* ===== TESTIMONIALS SECTION ===== */}
-      <section
-        id="testimonials"
-        className="py-24 px-6 lg:px-12 bg-gradient-to-b from-transparent via-primary/5 to-transparent"
-      >
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">Testimonials</span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-balance">Loved by Administrators</h2>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((testimonial, index) => (
-              <motion.div
-                key={testimonial.author}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="p-6 rounded-2xl bg-card border border-border"
-              >
-                <div className="mb-4 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium inline-block">
-                  {testimonial.metric}
-                </div>
-                <blockquote className="text-foreground mb-6">{`"${testimonial.quote}"`}</blockquote>
-                <div>
-                  <div className="font-semibold">{testimonial.author}</div>
-                  <div className="text-sm text-muted-foreground">{testimonial.role}</div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ===== CTA SECTION ===== */}
       <section className="py-24 px-6 lg:px-12">
@@ -484,7 +422,7 @@ export default function Landing() {
                 Ready to Transform Your Attendance?
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Join thousands of institutions already using AttendanceAI.
+                Sign in to try the demo, or explore the source code on GitHub.
               </p>
             </div>
           </motion.div>
