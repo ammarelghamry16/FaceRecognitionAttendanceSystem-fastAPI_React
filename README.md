@@ -16,6 +16,22 @@ A full-stack system that takes class attendance automatically. A camera in the c
 | **Mentors** | Start an attendance session for a class, watch students get checked in live, review who was present or late |
 | **Admins** | Manage users, courses, classes, enrollments and mentors, with conflict checks when scheduling |
 
+## Screenshots
+
+Screens from the React frontend, shown with sample data.
+
+**Live attendance session.** Students are checked in automatically by face recognition, with the match confidence for each one.
+
+![Live attendance session](docs/screenshots/attendance-live-session.jpg)
+
+**Mentor dashboard.** Today's classes and quick actions.
+
+![Mentor dashboard](docs/screenshots/mentor-dashboard.jpg)
+
+**Course management (admin).** Courses with their assigned mentors.
+
+![Admin course management](docs/screenshots/admin-courses.jpg)
+
 ## How it works
 
 ```
